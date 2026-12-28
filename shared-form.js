@@ -148,6 +148,79 @@
     });
   }, true);
 
+  // Accessible Tabs Controller (selection follows focus + RTL-aware Arrow keys + beforematch)
+  document.querySelectorAll('.tabs').forEach((root) => {
+    const tablist = root.querySelector('[role="tablist"], [focusgroup*="tablist"]');
+    if (!tablist) return;
+    const tabs = [...tablist.querySelectorAll('button')];
+    const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+
+    if (!tablist.hasAttribute('role')) tablist.setAttribute('role', 'tablist');
+
+    const activate = (targetTab, shouldFocus = false) => {
+      const idx = tabs.indexOf(targetTab);
+      if (idx === -1) return;
+      tabs.forEach((tab, i) => {
+        const selected = i === idx;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+        tab.toggleAttribute('focusgroupstart', selected);
+      });
+      panels.forEach((panel, i) => {
+        const active = i === idx;
+        if (active) {
+          panel.hidden = false;
+          panel.removeAttribute('hidden');
+          if (!panel.querySelector('a, button, input, select, textarea, summary')) {
+            panel.tabIndex = 0;
+          }
+        } else {
+          panel.hidden = 'until-found';
+          panel.removeAttribute('tabindex');
+        }
+      });
+      targetTab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      if (shouldFocus) targetTab.focus();
+    };
+
+    const initial = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+    if (initial) activate(initial, false);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activate(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const i = tabs.indexOf(tab);
+        const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+        let nextIdx = null;
+        if (e.key === 'ArrowRight') nextIdx = (i + dir + tabs.length) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (i - dir + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          activate(tabs[nextIdx], true);
+        }
+      });
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.addEventListener('beforematch', () => {
+        if (tabs[idx]) activate(tabs[idx], false);
+      });
+    });
+  });
+
+  // Optional CTA buttons that pre-select a matching radio option in the inquiry form
+  document.querySelectorAll('[data-select-radio]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const radioId = trigger.getAttribute('data-select-radio');
+      const radio = radioId ? document.getElementById(radioId) : null;
+      if (radio) radio.checked = true;
+    });
+  });
+
+  // Waitlist & Inquiry Form Handler
   document.querySelectorAll('form[data-waitlist-form]').forEach((form) => {
     const statusBox = form.querySelector('.form-status');
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -159,7 +232,6 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Silent honeypot check
       const hp = form.querySelector('input[name="company_website"]');
       if (hp && hp.value.trim() !== '') return;
 

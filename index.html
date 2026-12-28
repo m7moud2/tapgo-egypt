@@ -10,42 +10,56 @@
   <meta property="og:url" content="https://m7moud2.github.io/tapgo-egypt/">
   <meta property="og:image" content="https://m7moud2.github.io/tapgo-egypt/assets/tapgo-banner.jpg">
   <link rel="icon" type="image/jpeg" href="./assets/tapgo-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <title>TapGo | تاب جو — منصة النقل الذكي والتذاكر الرقمية في مصر</title>
   <style>
     :root {
-      --bg: #0b1c5a;
-      --bg-deep: #07133f;
-      --surface: #122878;
-      --surface-alt: #0f2269;
-      --accent: #facc15;
-      --accent-hover: #eab308;
-      --accent-ink: #0a1746;
+      --navy-deep: #06133b;
+      --navy: #0b1c5a;
+      --royal: #153498;
+      --yellow: #facc15;
+      --yellow-hover: #eab308;
+      --yellow-ink: #08143e;
       --cyan: #22d3ee;
-      --ink: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(255, 255, 255, 0.2);
-      --error-bg: #3b0f17;
-      --error-ink: #fecaca;
-      --error-border: #f87171;
-      --ok-border: #4ade80;
+      --light-bg: #f4f7fc;
+      --light-card: #ffffff;
+      --light-border: #d8e1f0;
+      --ink-dark: #0b1c5a;
+      --muted-dark: #3b4c7a;
+      --ink-light: #f8fafc;
+      --muted-light: #cbd5e1;
+      --dark-border: rgba(255, 255, 255, 0.18);
+      --error-bg: #fef2f2;
+      --error-ink: #991b1b;
+      --error-border: #dc2626;
+      --ok-border: #15803d;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.9rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Cairo", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       font-size: 1rem;
       line-height: 1.65;
-      color: var(--ink);
-      background: linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+      color: var(--ink-dark);
+      background: var(--light-bg);
       min-block-size: 100dvh;
       text-align: start;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
     img { display: block; max-inline-size: 100%; block-size: auto; }
+    [lang="en"] { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
       position: absolute !important;
@@ -65,26 +79,29 @@
       inset-inline-start: 0.75rem;
       z-index: 100;
       padding: 0.75rem 1.25rem;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      border-radius: 0.5rem;
+      background: var(--yellow);
+      color: var(--yellow-ink);
+      font-weight: 800;
+      border-radius: 0.6rem;
       text-decoration: none;
     }
 
-    .container {
-      inline-size: min(100% - 2rem, 72rem);
-      margin-inline: auto;
+    .container { inline-size: min(100% - 2rem, 74rem); margin-inline: auto; }
+
+    :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
     }
 
+    /* Dark Band Header */
     header {
       position: sticky;
       inset-block-start: 0;
-      z-index: 20;
-      padding-block: 1rem;
-      border-block-end: 1px solid var(--border);
-      background: rgba(7, 19, 63, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 30;
+      padding-block: 0.9rem;
+      background: rgba(6, 19, 59, 0.92);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid var(--dark-border);
     }
 
     .header-bar {
@@ -96,349 +113,421 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      color: var(--ink);
+      color: var(--ink-light);
       text-decoration: none;
       font-weight: 800;
       font-size: 1.2rem;
     }
 
     .brand img {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
+      inline-size: 2.65rem;
+      block-size: 2.65rem;
       border-radius: 0.65rem;
       aspect-ratio: 1 / 1;
       object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-    }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
 
     nav a {
-      color: var(--ink);
+      color: var(--ink-light);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
       padding: 0.5rem 0.75rem;
-      border-radius: 0.5rem;
-      display: inline-block;
+      border-radius: 0.55rem;
       min-block-size: 44px;
-    }
-
-    nav a:hover { background: rgba(255, 255, 255, 0.12); }
-
-    :where(a, button, input, select, textarea, summary):focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .hero {
-      padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-      gap: 2.5rem;
+      display: inline-flex;
       align-items: center;
     }
 
-    .eyebrow {
-      display: inline-block;
+    nav a:hover { background: rgba(255, 255, 255, 0.12); color: var(--yellow); }
+
+    /* Hero Band (Kinetic Dark Royal Blue) */
+    .hero-band {
+      background:
+        radial-gradient(60rem 30rem at 15% 15%, rgba(34, 211, 238, 0.2), transparent 60%),
+        radial-gradient(45rem 25rem at 85% 20%, rgba(250, 204, 21, 0.16), transparent 60%),
+        linear-gradient(160deg, var(--navy-deep) 0%, #0d2472 58%, var(--navy-deep) 100%);
+      color: var(--ink-light);
+      padding-block: clamp(2.75rem, 1.75rem + 4vw, 5.25rem);
+      border-block-end: 1px solid var(--dark-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+      align-items: center;
+    }
+
+    .pill-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       color: var(--cyan);
       font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.3rem 0.85rem;
-      border: 1px solid rgba(34, 211, 238, 0.45);
+      font-size: 0.88rem;
+      padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      margin-block-end: 1rem;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(34, 211, 238, 0.08);
+      margin-block-end: 1.1rem;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 1.2rem + 2.7vw, 3.25rem);
-      line-height: 1.2;
-      margin: 0 0 1rem;
+      font-size: clamp(2rem, 1.25rem + 2.8vw, 3.45rem);
+      line-height: 1.18;
+      font-weight: 800;
+      margin: 0 0 1.1rem;
       text-wrap: balance;
     }
 
+    .accent-text { color: var(--yellow); }
+
     h2 {
-      font-size: clamp(1.4rem, 1.05rem + 1.3vw, 2.1rem);
-      line-height: 1.3;
+      font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+      line-height: 1.28;
+      font-weight: 800;
       margin: 0 0 0.75rem;
       text-wrap: balance;
     }
 
-    h3 {
-      font-size: 1.15rem;
-      line-height: 1.35;
-      margin: 0 0 0.5rem;
-      color: var(--accent);
-    }
-
+    h3 { font-size: 1.15rem; font-weight: 800; line-height: 1.35; margin: 0 0 0.5rem; }
     p, li { text-wrap: pretty; max-inline-size: 62ch; }
 
-    .lead {
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin: 0 0 1.5rem;
-    }
+    .hero-lead { color: var(--muted-light); font-size: 1.1rem; margin: 0 0 1.75rem; }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-block-end: 1.25rem;
-    }
-
-    .status-note {
-      font-size: 0.92rem;
-      color: var(--cyan);
-      margin: 0;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-end: 1.25rem; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-block-size: 48px;
-      padding: 0.75rem 1.4rem;
-      border-radius: 0.65rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
       font: inherit;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: 2px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-primary { background: var(--accent); color: var(--accent-ink); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: transparent; color: var(--ink); border-color: var(--cyan); }
-    .btn-secondary:hover { background: rgba(34, 211, 238, 0.14); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--yellow); color: var(--yellow-ink); }
+    .btn-primary:hover { background: var(--yellow-hover); }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.06); color: var(--ink-light); border-color: rgba(34, 211, 238, 0.55); }
+    .btn-ghost-light:hover { background: rgba(34, 211, 238, 0.16); }
+    .btn-navy { background: var(--royal); color: #ffffff; }
+    .btn-navy:hover { background: var(--navy); }
+    .btn-secondary { background: transparent; color: var(--royal); border-color: var(--royal); }
     .btn:disabled { opacity: 0.7; cursor: wait; }
 
-    .hero-visual img {
+    .status-line {
+      font-size: 0.9rem;
+      color: var(--cyan);
+      margin: 0;
+    }
+
+    .hero-frame {
+      padding: 0.65rem;
+      border-radius: 1.4rem;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.45), rgba(250, 204, 21, 0.25), rgba(255, 255, 255, 0.08));
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-frame img {
       inline-size: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 1.1rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42);
+      border-radius: 1rem;
     }
 
-    section {
-      padding-block: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem);
-      border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--navy-deep);
+      color: var(--ink-light);
+      padding-block: 1.35rem;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .section-intro { color: var(--muted); margin: 0 0 1.5rem; }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
 
-    .cards {
+    .trust-item { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--muted-light); }
+    .trust-dot { inline-size: 0.55rem; block-size: 0.55rem; border-radius: 999px; background: var(--yellow); }
+
+    /* Light Surface Sections */
+    .section { padding-block: clamp(3rem, 2rem + 3.5vw, 5rem); }
+    .section-head { margin-block-end: 2rem; }
+    .section-kicker { color: var(--royal); font-weight: 800; font-size: 0.9rem; margin-block-end: 0.4rem; display: block; }
+    .section-intro { color: var(--muted-dark); margin: 0; font-size: 1.04rem; }
+
+    /* Interactive Route Preview Card */
+    .demo-shell {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+      box-shadow: 0 18px 40px rgba(11, 28, 90, 0.07);
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 0.5rem;
+      border-block-end: 1px solid var(--light-border);
+      padding-block-end: 0.25rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .tablist button {
+      position: relative;
+      flex: none;
+      background: transparent;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--muted-dark);
+      padding: 0.7rem 1.15rem;
+      min-block-size: 48px;
+      cursor: pointer;
+    }
+
+    .tablist button[aria-selected="true"] {
+      color: var(--royal);
+    }
+
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      border-block-end: 3px solid var(--royal);
+    }
+
+    .panel-body {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 1.25rem;
+      align-items: stretch;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.95rem;
-      padding: 1.5rem;
+    .route-card {
+      background: var(--light-bg);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
     }
 
-    .card p, .card li { margin: 0; color: var(--muted); }
-    .card ul { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.4rem; }
+    .route-card .label { font-size: 0.85rem; font-weight: 700; color: var(--royal); display: block; margin-block-end: 0.3rem; }
+    .route-card .value { font-size: 1.25rem; font-weight: 800; color: var(--ink-dark); margin: 0 0 0.25rem; }
+    .route-card p { margin: 0; color: var(--muted-dark); font-size: 0.94rem; }
 
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      inline-size: 2.25rem;
-      block-size: 2.25rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 800;
-      margin-block-end: 0.85rem;
+    .demo-caption {
+      margin: 1rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted-dark);
     }
 
+    /* Problem vs Solution */
     .split-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 1.5rem;
+    }
+
+    .compare-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 12px 28px rgba(11, 28, 90, 0.05);
+    }
+
+    .compare-card.problem { border-block-start: 4px solid #dc2626; }
+    .compare-card.solution { border-block-start: 4px solid var(--royal); }
+    .compare-card.problem h3 { color: #991b1b; }
+    .compare-card.solution h3 { color: var(--royal); }
+    .compare-card ul { margin: 1rem 0 0; padding-inline-start: 1.25rem; display: grid; gap: 0.65rem; color: var(--muted-dark); }
+
+    /* Cards & Steps */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
       gap: 1.25rem;
     }
 
-    .panel-problem {
-      background: rgba(59, 15, 23, 0.48);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      border-radius: 0.95rem;
-      padding: 1.5rem;
+    .white-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      box-shadow: 0 10px 26px rgba(11, 28, 90, 0.05);
     }
 
-    .panel-problem h3 { color: #fecaca; }
-    .panel-solution {
-      background: var(--surface);
-      border: 1px solid rgba(34, 211, 238, 0.55);
-      border-radius: 0.95rem;
-      padding: 1.5rem;
-    }
-    .panel-solution h3 { color: var(--cyan); }
-    .panel-problem ul, .panel-solution ul { margin: 0.75rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.5rem; color: var(--muted); }
+    .white-card h3 { color: var(--ink-dark); }
+    .white-card p { margin: 0; color: var(--muted-dark); }
 
-    .enterprise-box {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-      border-radius: 1.1rem;
-      padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      border-radius: 0.75rem;
+      background: var(--royal);
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-block-end: 1rem;
     }
 
-    .faq-list {
-      display: grid;
-      gap: 0.85rem;
-      max-inline-size: 52rem;
+    /* Dark Enterprise Band */
+    .enterprise-band {
+      background:
+        radial-gradient(50rem 22rem at 85% 25%, rgba(34, 211, 238, 0.16), transparent 60%),
+        linear-gradient(155deg, var(--navy-deep) 0%, #102a7e 100%);
+      color: var(--ink-light);
+      padding-block: clamp(3rem, 2rem + 3.5vw, 5rem);
     }
+
+    .enterprise-band .section-kicker { color: var(--yellow); }
+    .enterprise-band .section-intro { color: var(--muted-light); }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .glass-card h3 { color: var(--cyan); }
+    .glass-card p { margin: 0; color: var(--muted-light); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 0.85rem; max-inline-size: 54rem; }
 
     details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 0.35rem 1.2rem;
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-md);
+      padding: 0.25rem 1.35rem;
     }
 
     summary {
       cursor: pointer;
       font-weight: 700;
-      min-block-size: 48px;
+      min-block-size: 52px;
       padding-block: 0.65rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
       list-style: none;
-      color: var(--ink);
+      color: var(--ink-dark);
     }
 
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--accent); font-size: 1.35rem; font-weight: 700; line-height: 1; }
-    details[open] summary::after { content: "−"; }
+    summary::after { content: "+" / ""; color: var(--royal); font-size: 1.4rem; font-weight: 800; line-height: 1; }
+    details[open] summary::after { content: "−" / ""; }
+    details p { margin: 0 0 1.1rem; color: var(--muted-dark); }
 
-    details p { margin: 0 0 1rem; color: var(--muted); }
+    /* Waitlist Form Section */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 2.5rem;
+      align-items: start;
+    }
 
-    .form-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
-      max-inline-size: 44rem;
+    .form-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+      box-shadow: 0 16px 36px rgba(11, 28, 90, 0.08);
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 0.3rem;
+      gap: 0.35rem;
       margin-block-end: 1.35rem;
     }
 
-    label, legend { font-weight: 700; color: var(--ink); }
-    .hint { color: var(--muted); font-size: 0.9rem; }
+    label, legend { font-weight: 700; color: var(--ink-dark); }
+    .hint { color: var(--muted-dark); font-size: 0.88rem; }
 
     input[type="text"],
     input[type="email"],
-    input[type="tel"],
-    select,
     textarea {
       font: inherit;
       font-size: max(1rem, 1em);
       min-block-size: 48px;
-      padding: 0.75rem 0.9rem;
-      border-radius: 0.6rem;
-      border: 2px solid var(--border);
-      background: var(--bg-deep);
-      color: var(--ink);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.65rem;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: var(--ink-dark);
       inline-size: 100%;
     }
 
     textarea { resize: vertical; min-block-size: 6rem; }
 
     fieldset {
-      border: 1px solid var(--border);
+      border: 1px solid var(--light-border);
       border-radius: 0.75rem;
-      padding: 1rem 1.2rem;
+      padding: 0.85rem 1.1rem;
       margin: 0 0 1.35rem;
+      background: var(--light-bg);
     }
 
-    .radio-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-block-size: 44px;
-    }
+    .radio-row { display: flex; align-items: center; gap: 0.6rem; min-block-size: 44px; }
+    .radio-row input[type="radio"] { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--royal); }
 
-    .radio-row input[type="radio"] {
-      inline-size: 1.15rem;
-      block-size: 1.15rem;
-      accent-color: var(--accent);
-    }
-
-    .error-msg {
-      display: none;
-      color: var(--error-ink);
-      font-size: 0.9rem;
-      margin-block-start: 0.25rem;
-    }
-
-    :is(:user-invalid, .user-invalid-fallback) {
-      border-color: var(--error-border);
-      background: var(--error-bg);
-    }
-
+    .error-msg { display: none; color: var(--error-ink); font-size: 0.88rem; font-weight: 600; }
+    :is(:user-invalid, .user-invalid-fallback) { border-color: var(--error-border); background: var(--error-bg); }
     :is(:user-invalid, .user-invalid-fallback) + .error-msg { display: block; }
     :is(:user-valid, .user-valid-fallback) { border-color: var(--ok-border); }
 
     .form-status {
-      margin-block-start: 1.5rem;
-      padding: 1.25rem;
-      border-radius: 0.75rem;
-      background: var(--bg-deep);
-      border: 2px solid var(--cyan);
+      margin-block-start: 1.25rem;
+      padding: 1.2rem;
+      border-radius: 0.8rem;
+      background: var(--light-bg);
+      border: 2px solid var(--royal);
     }
 
     .status-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-start: 1rem; }
-
-    .hp-field {
-      position: absolute;
-      inset-inline-start: -9999px;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-    }
+    .hp-field { position: absolute; inset-inline-start: -9999px; inline-size: 1px; block-size: 1px; overflow: hidden; }
 
     footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 2rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-      background: var(--bg-deep);
+      background: var(--navy-deep);
+      color: var(--muted-light);
+      padding-block: 2.25rem;
+      border-block-start: 1px solid var(--dark-border);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      margin-block-start: 0.5rem;
-    }
-
-    footer a { color: var(--cyan); }
+    .footer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    footer a { color: var(--cyan); font-weight: 600; }
 
     @media (pointer: coarse) {
-      input[type="text"], input[type="email"], input[type="tel"], select, textarea, .btn, summary {
-        min-block-size: 52px;
-      }
+      input[type="text"], input[type="email"], textarea, .btn, summary, .tablist button { min-block-size: 52px; }
     }
   </style>
 </head>
@@ -453,9 +542,9 @@
       </a>
       <nav aria-label="التنقل الرئيسي">
         <ul>
-          <li><a href="#problem">الفكرة</a></li>
+          <li><a href="#preview">معاينة الرحلة</a></li>
+          <li><a href="#problem">المشكلة والحل</a></li>
           <li><a href="#how">كيف يعمل</a></li>
-          <li><a href="#features">المميزات</a></li>
           <li><a href="#enterprise">للجهات المشغلة</a></li>
           <li><a href="#faq">الأسئلة</a></li>
           <li><a href="#waitlist">سجّل اهتمامك</a></li>
@@ -464,201 +553,291 @@
     </div>
   </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow" lang="en">Smart Mobility &amp; Transit FinTech · Egypt</span>
-        <h1 id="main-heading" tabindex="-1">المس.. وعدّي | تذكرة رقمية موحّدة لكل مشاوير مصر</h1>
-        <p class="lead">
-          تواجه المواصلات العامة يومياً طوابير شباك التذاكر وصعوبة معرفة أسرع مسار والتحويلات. صُمّمت <strong>TapGo (تاب جو)</strong> لتوحيد المترو والمونوريل والأتوبيس الترددي (<span lang="en">BRT</span>) في تطبيق واحد سريع، آمن، وبدون ورق.
-        </p>
-        <div class="cta-row">
-          <a href="#waitlist" class="btn btn-primary">انضم لقائمة التجربة المبكرة</a>
-          <a href="#enterprise" class="btn btn-secondary">حلول الجهات المشغلة</a>
+  <main id="top">
+    <section class="hero-band">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-eyebrow" lang="en">Smart Mobility &amp; Transit FinTech · Egypt</span>
+          <h1 id="main-heading" tabindex="-1"><span class="accent-text">المس.. وعدّي</span> — تذكرة واحدة لكل مشاوير مصر</h1>
+          <p class="hero-lead">
+            منصة نقل ذكي وتكنولوجيا مالية توحّد تجربة الركوب في المترو والمونوريل والأتوبيس الترددي (<span lang="en">BRT</span>) عبر تطبيق واحد سريع، تذاكر رقمية آمنة، ومحفظة موحّدة بدون طوابير أو ورق.
+          </p>
+          <div class="cta-row">
+            <a href="#waitlist" class="btn btn-primary">انضم لقائمة التجربة المبكرة</a>
+            <a href="#enterprise" class="btn btn-ghost-light">حلول الجهات المشغلة</a>
+          </div>
+          <p class="status-line">المرحلة الحالية: نموذج أولي وتطوير نشط — القاهرة، مصر</p>
         </div>
-        <p class="status-note">الحالة الحالية: قيد التطوير وبناء النموذج الأولي (<span lang="en">MVP</span>) — القاهرة، مصر</p>
-      </div>
-      <div class="hero-visual">
-        <img src="./assets/tapgo-post-visual.jpg" alt="تصور لهاتف ذكي يعرض تذكرة QR ديناميكية ورمز NFC عند بوابة مترو ذكية">
-      </div>
-    </section>
-
-    <section id="problem">
-      <h2>المشكلة والحل</h2>
-      <p class="section-intro">لماذا نحتاج منصة موحّدة للنقل الذكي والتذاكر الرقمية في مصر؟</p>
-      <div class="split-grid">
-        <div class="panel-problem">
-          <h3>التجربة الحالية</h3>
-          <ul>
-            <li>طوابير طويلة على شباك التذاكر أوقات الذروة والبحث عن فكّة.</li>
-            <li>حيرة في معرفة التحويلات الأسرع والتكلفة الفعلية بين أكثر من وسيلة.</li>
-            <li>تعدد الأنظمة وصعوبة إدارة اشتراكات الطلبة وكبار السن رقمياً.</li>
-            <li>غياب تسوية مالية فورية وشفافة بين خطوط النقل المترابطة.</li>
-          </ul>
-        </div>
-        <div class="panel-solution">
-          <h3>تجربة TapGo | تاب جو</h3>
-          <ul>
-            <li>شراء التذكرة من موبايلك في ثانيتين والعبور عبر <span lang="en">QR</span> ديناميكي أو <span lang="en">NFC</span>.</li>
-            <li>مخطط رحلات ذكي يعرض أسرع مسار وعدد المحطات والزمن والسعر المتوقع.</li>
-            <li>محفظة إلكترونية موحّدة مع دعم خصم 50% للطلبة وكبار السن.</li>
-            <li>لوحة <span lang="en">Enterprise Portal</span> لتحليل الازدحام وتسوية الإيرادات تلقائياً.</li>
-          </ul>
+        <div class="hero-frame">
+          <img src="./assets/tapgo-post-visual.jpg" alt="تصور لهاتف ذكي يعرض تذكرة QR ديناميكية ورمز NFC عند بوابة مترو ذكية">
         </div>
       </div>
     </section>
 
-    <section id="how">
-      <h2>كيف يعمل TapGo؟</h2>
-      <p class="section-intro">ثلاث خطوات بسيطة تفصلك عن رحلة أسرع وبدون ورق.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="step-badge" aria-hidden="true">1</div>
-          <h3>خطّط رحلتك</h3>
-          <p>حدد نقطة البداية والوجهة ليحسب التطبيق أسرع مسار، أماكن التحويل بين الخطوط، والوقت والسعر المتوقع.</p>
-        </article>
-        <article class="card">
-          <div class="step-badge" aria-hidden="true">2</div>
-          <h3>اشحن واحجز فورياً</h3>
-          <p>اشحن محفظتك عبر إنستاباي، فودافون كاش، فوري، أو البطاقات البنكية واحجز تذكرتك العادية أو المخفّضة.</p>
-        </article>
-        <article class="card">
-          <div class="step-badge" aria-hidden="true">3</div>
-          <h3>المس.. وعدّي</h3>
-          <p>اعبر من البوابة في ثانية عبر <span lang="en">NFC</span> أو رمز <span lang="en">QR</span> ديناميكي محمي ضد لقطات الشاشة.</p>
-        </article>
+    <div class="trust-strip" aria-label="ركائز المنصة">
+      <div class="container trust-row">
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span> <span lang="en">Dynamic QR</span> محمي ضد السكرين شوت</span>
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span> عبور فوري بتقنية <span lang="en">NFC</span></span>
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span> إنستاباي · فودافون كاش · فوري · بطاقات بنكية</span>
+        <span class="trust-item"><span class="trust-dot" aria-hidden="true"></span> خصم 50% للطلبة وكبار السن</span>
+      </div>
+    </div>
+
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">تجربة تفاعلية</span>
+          <h2>شوف إزاي بتشتغل الرحلة جوه TapGo</h2>
+          <p class="section-intro">بدّل بين وسائل النقل لاستعراض شكل التذكرة الذكية والبيانات التي يجهزها التطبيق قبل وصولك للمحطة.</p>
+        </div>
+
+        <div class="demo-shell tabs">
+          <div class="tablist" focusgroup="tablist nomemory" aria-label="وسائل النقل في المعاينة">
+            <button type="button" id="tab-metro" aria-selected="true" focusgroupstart>مترو الأنفاق</button>
+            <button type="button" id="tab-monorail" aria-selected="false">المونوريل</button>
+            <button type="button" id="tab-brt" aria-selected="false">الأتوبيس الترددي (BRT)</button>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-metro" tabindex="0">
+            <div class="panel-body">
+              <div class="route-card">
+                <span class="label">تخطيط المسار</span>
+                <p class="value">أسرع مسار وتحويلات</p>
+                <p>عرض عدد المحطات والخطوط والوقت المتوقع بدقة قبل مغادرة البيت.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">بوابة العبور</span>
+                <p class="value" lang="en">Dynamic QR / NFC</p>
+                <p>رمز متجدد بوقت صلاحية قصير لمنع التصوير والمشاركة غير المصرح بها.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">التسعير والاشتراكات</span>
+                <p class="value">عادي أو خصم 50%</p>
+                <p>حساب السعر تلقائياً حسب الشريحة مع دعم رقمي لتذاكر الطلبة وكبار السن.</p>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-monorail" hidden>
+            <div class="panel-body">
+              <div class="route-card">
+                <span class="label">تكامل الرحلة</span>
+                <p class="value">مترو + مونوريل</p>
+                <p>تذكرة رقمية موحّدة تغنيك عن الوقوف في طابور جديد عند كل تحويلة.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">طريقة الدفع</span>
+                <p class="value">محفظة TapGo الموحّدة</p>
+                <p>خصم فوري من رصيدك المشحون بإنستاباي، فودافون كاش، فوري، أو البطاقة البنكية.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">وراء الكواليس</span>
+                <p class="value" lang="en">Automated Clearing</p>
+                <p>تسوية مالية تلقائية وشفافة لتوزيع الإيرادات بين الجهة المشغلة للمترو والمونوريل.</p>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" aria-labelledby="tab-brt" hidden>
+            <div class="panel-body">
+              <div class="route-card">
+                <span class="label">الوصول الذكي</span>
+                <p class="value">خريطة محطات وربط</p>
+                <p>إرشاد واضح لنقاط التحويل بين محطات الدائري الترددي وشبكة المترو.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">السرعة في الصعود</span>
+                <p class="value">لمسة واحدة</p>
+                <p>صعود أسرع وتقليل زحام السداد النقدي في ساعات الذروة الصباحية والمسائية.</p>
+              </div>
+              <div class="route-card">
+                <span class="label">بيانات التشغيل</span>
+                <p class="value">تحليل الكثافة لحظياً</p>
+                <p>مؤشرات حية للمشغلين لتحسين توزيع الأتوبيسات وتقليل زمن الانتظار.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="demo-caption">ملاحظة: هذه معاينة توضيحية لفكرة وتصميم المنتج في مرحلة الـ MVP.</p>
+        </div>
       </div>
     </section>
 
-    <section id="features">
-      <h2>مميزات صُممت للراكب اليومي</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>مخطط رحلات وتحويلات</h3>
-          <p>دمج المترو والمونوريل والأتوبيس الترددي (<span lang="en">BRT</span>) في مسار واحد واضح بدون تخمين.</p>
-        </article>
-        <article class="card">
-          <h3>أمان ضد لقطات الشاشة</h3>
-          <p>تذكرة <span lang="en">QR Code</span> ديناميكية تتجدد تلقائياً بوقت صلاحية محدد لحماية الإيرادات ومنع التلاعب.</p>
-        </article>
-        <article class="card">
-          <h3>محفظة ومدفوعات محلية</h3>
-          <p>دعم وسائل الدفع المصرية الأكثر استخداماً: إنستاباي، فودافون كاش، فوري، والبطاقات البنكية.</p>
-        </article>
-        <article class="card">
-          <h3>خصومات 50% رقمياً</h3>
-          <p>تيسير اشتراكات وتذاكر الطلبة وكبار السن بخصم 50% داخل التطبيق بدون إجراءات ورقية معقدة.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="enterprise">
-      <div class="enterprise-box">
-        <h2>نموذج الأعمال وبوابة الجهات المشغلة (<span lang="en">TapGo Enterprise Portal</span>)</h2>
-        <p class="section-intro">قيمة TapGo لا تقتصر على تطبيق الراكب؛ بل تشمل طبقة تشغيلية ومالية متكاملة للجهات المشغلة والمستثمرين وشركاء المدفوعات:</p>
-        <div class="cards">
-          <article class="card">
-            <h3>تحليل كثافة المحطات</h3>
-            <p>مؤشرات لحظية لحجم الحركة والضغط على كل خط ومحطة لدعم قرارات التشغيل وتقليل التكدس.</p>
+    <section id="problem" class="section" style="background: #ffffff; border-block: 1px solid var(--light-border);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">المشكلة والحل</span>
+          <h2>لماذا يختار الركاب والمشغّلون TapGo؟</h2>
+        </div>
+        <div class="split-grid">
+          <article class="compare-card problem">
+            <h3>التحديات اليومية الحالية</h3>
+            <ul>
+              <li>طوابير شباك التذاكر في أوقات الذروة والبحث عن الفكّة.</li>
+              <li>صعوبة معرفة أسرع مسار والتحويلات والتكلفة الإجمالية.</li>
+              <li>تعقيد إدارة اشتراكات وتذاكر الطلبة وكبار السن ورقياً.</li>
+              <li>تحديات توزيع الإيرادات ومتابعة الكثافة بين أكثر من جهة مشغلة.</li>
+            </ul>
           </article>
-          <article class="card">
+          <article class="compare-card solution">
+            <h3>تجربة TapGo | تاب جو</h3>
+            <ul>
+              <li>حجز فوري من موبايلك والعبور في ثانية بـ <span lang="en">QR</span> ديناميكي أو <span lang="en">NFC</span>.</li>
+              <li>مخطط رحلات ذكي يعرض الزمن وعدد المحطات والتحويلات والسعر.</li>
+              <li>محفظة رقمية موحّدة ودعم رقمي كامل لخصم الـ 50%.</li>
+              <li>بوابة <span lang="en">Enterprise Portal</span> للتحليل والتنبؤ والتسوية المالية التلقائية.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">3 خطوات فقط</span>
+          <h2>من بيتك لداخل البوابة في ثوانٍ</h2>
+        </div>
+        <div class="cards-3">
+          <article class="white-card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>خطّط رحلتك</h3>
+            <p>اختار المحطة والوجهة وسيحسب التطبيق أسرع مسار، التحويلات، والزمن والسعر المتوقع.</p>
+          </article>
+          <article class="white-card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>اشحن واحجز فورياً</h3>
+            <p>اشحن عبر إنستاباي، فودافون كاش، فوري، أو بطاقتك البنكية واحجز تذكرتك العادية أو المخفّضة.</p>
+          </article>
+          <article class="white-card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>المس.. وعدّي</h3>
+            <p>مرّر موبايلك على البوابة عبر <span lang="en">NFC</span> أو امسح رمز <span lang="en">QR</span> الديناميكي المحمي ضد السكرين شوت.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="enterprise" class="enterprise-band">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">نموذج الأعمال · B2B &amp; Enterprise SaaS</span>
+          <h2>وراء الكواليس: <span lang="en">TapGo Enterprise Portal</span></h2>
+          <p class="section-intro">قوة TapGo الحقيقية في البنية التشغيلية والمالية التي تخدم الجهات المشغلة والمستثمرين وحاضنات الأعمال.</p>
+        </div>
+        <div class="cards-3">
+          <article class="glass-card">
+            <h3>تحليل كثافة المحطات لحظياً</h3>
+            <p>متابعة الضغط على كل خط ومحطة لاتخاذ قرارات تشغيل أسرع وتخفيف الازدحام في أوقات الذروة.</p>
+          </article>
+          <article class="glass-card">
             <h3>التنبؤ بالذروة بالذكاء الاصطناعي</h3>
-            <p>توقّع أوقات ومناطق الازدحام مسبقاً للمساعدة في تحسين جداول وتوزيع القطارات والأتوبيسات.</p>
+            <p>توقّع موجات الركاب قبل حدوثها لتحسين جداول وتوزيع القطارات والأتوبيسات الترددية.</p>
           </article>
-          <article class="card">
+          <article class="glass-card">
             <h3>التسوية المالية التلقائية</h3>
-            <p>توزيع وتسوية إيرادات التذكرة الموحّدة (<span lang="en">Automated Clearing</span>) بشفافية ودقة بين كل جهة مشغلة.</p>
+            <p>توزيع وتسوية إيرادات التذكرة الموحّدة (<span lang="en">Automated Clearing</span>) بدقة وشفافية بين كل جهة مشغلة.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <h2>أسئلة شائعة</h2>
-      <div class="faq-list">
-        <details>
-          <summary>هل التطبيق متاح حالياً على المتاجر؟</summary>
-          <p>TapGo حالياً في مرحلة تطوير النموذج الأولي (<span lang="en">MVP</span>) وبناء الشراكات. يمكنك تسجيل بريدك في قائمة الانتظار بالأسفل لتكون من أوائل المجربين عند الإطلاق.</p>
-        </details>
-        <details>
-          <summary>كيف تحمي التذكرة الرقمية من النسخ أو لقطات الشاشة؟</summary>
-          <p>تعتمد التذكرة على رمز <span lang="en">QR Code</span> ديناميكي يتغير دورياً مع صلاحية زمنية قصيرة، بالإضافة إلى خيار العبور عبر تقنية <span lang="en">NFC</span>.</p>
-        </details>
-        <details>
-          <summary>كيف يمكن لحاضنات الأعمال أو المستثمرين أو شركاء المدفوعات التواصل؟</summary>
-          <p>يمكنك اختيار صفة "مستثمر / حاضنة أعمال" أو "شريك مدفوعات / جهة مشغلة" في النموذج أدناه أو مراسلة صفحة الشركة مباشرة على LinkedIn.</p>
-        </details>
-        <details>
-          <summary>ما وسائل النقل المستهدفة؟</summary>
-          <p>تستهدف المنصة توحيد تجربة الركوب في المترو، المونوريل، والأتوبيس الترددي (<span lang="en">BRT</span>) في تطبيق ومحفظة واحدة.</p>
-        </details>
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">أسئلة متكررة</span>
+          <h2>كل ما تحتاج معرفته قبل الإطلاق</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>هل التطبيق متاح حالياً للتحميل على المتاجر؟</summary>
+            <p>TapGo حالياً في مرحلة تطوير النموذج الأولي (<span lang="en">MVP</span>) وبناء الشراكات. يمكنك تسجيل بريدك في قائمة الانتظار لتكون من أوائل المجربين فور الإطلاق.</p>
+          </details>
+          <details>
+            <summary>كيف تحمي التذكرة الرقمية من النسخ أو لقطات الشاشة؟</summary>
+            <p>تعتمد التذكرة على رمز <span lang="en">QR Code</span> ديناميكي يتجدد تلقائياً بوقت صلاحية قصير، بجانب خيار العبور عبر تقنية <span lang="en">NFC</span>.</p>
+          </details>
+          <details>
+            <summary>كيف يمكن لحاضنات الأعمال أو المستثمرين أو شركاء المدفوعات التواصل؟</summary>
+            <p>اختر صفة "مستثمر / حاضنة أعمال" أو "شريك مدفوعات / جهة مشغلة" في النموذج بالأسفل أو راسل صفحة الشركة مباشرة على LinkedIn.</p>
+          </details>
+          <details>
+            <summary>هل يشمل التطبيق خصم الطلبة وكبار السن؟</summary>
+            <p>نعم، من ركائز تصميم المنصة دعم تذاكر واشتراكات الطلبة وكبار السن بخصم 50% بشكل رقمي سهل ومنظم.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section id="waitlist">
-      <div class="form-wrap">
-        <h2 id="waitlist-heading">انضم لقائمة الانتظار أو اطلب عرض شراكة</h2>
-        <p class="hint">اترك بياناتك للتواصل معك عند فتح النسخة التجريبية أو لمناقشة الشراكات والاستثمار في TapGo.</p>
+    <section id="waitlist" class="section" style="background: #ffffff; border-block-start: 1px solid var(--light-border);">
+      <div class="container form-grid">
+        <div>
+          <span class="section-kicker">كن جزءاً من البداية</span>
+          <h2 id="waitlist-heading">انضم لقائمة الانتظار أو اطلب عرض شراكة</h2>
+          <p class="section-intro">سواء كنت راكباً يومياً تبحث عن رحلة أسرع، أو مستثمراً وحاضنة أعمال، أو شريك مدفوعات وتكنولوجيا — يسعدنا تواصلك معنا.</p>
+        </div>
 
-        <form action="mailto:m7moud3bdelkawy@gmail.com" method="POST" enctype="text/plain" aria-labelledby="waitlist-heading"
-              data-waitlist-form data-brand="TapGo" data-recipient="m7moud3bdelkawy@gmail.com"
-              data-linkedin="https://www.linkedin.com/company/tapgo-egypt/" novalidate>
-          <div class="hp-field" aria-hidden="true">
-            <label for="tg-hp">لا تملأ هذا الحقل</label>
-            <input type="text" id="tg-hp" name="company_website" tabindex="-1" autocomplete="off">
-          </div>
-
-          <fieldset>
-            <legend>أنا مهتم كـ:</legend>
-            <div class="radio-row">
-              <input type="radio" id="role-commuter" name="role" value="راكب / مجرب مبكر" checked>
-              <label for="role-commuter">راكب يومي (مجرب مبكر)</label>
+        <div class="form-card">
+          <form action="mailto:m7moud3bdelkawy@gmail.com" method="POST" enctype="text/plain" aria-labelledby="waitlist-heading"
+                data-waitlist-form data-brand="TapGo" data-recipient="m7moud3bdelkawy@gmail.com"
+                data-linkedin="https://www.linkedin.com/company/tapgo-egypt/" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="tg-hp">لا تملأ هذا الحقل</label>
+              <input type="text" id="tg-hp" name="company_website" tabindex="-1" autocomplete="off">
             </div>
-            <div class="radio-row">
-              <input type="radio" id="role-investor" name="role" value="مستثمر / حاضنة أعمال">
-              <label for="role-investor">مستثمر أو حاضنة أعمال</label>
+
+            <fieldset>
+              <legend>أنا مهتم كـ:</legend>
+              <div class="radio-row">
+                <input type="radio" id="role-commuter" name="role" value="راكب / مجرب مبكر" checked>
+                <label for="role-commuter">راكب يومي (مجرب مبكر)</label>
+              </div>
+              <div class="radio-row">
+                <input type="radio" id="role-investor" name="role" value="مستثمر / حاضنة أعمال">
+                <label for="role-investor">مستثمر أو حاضنة أعمال</label>
+              </div>
+              <div class="radio-row">
+                <input type="radio" id="role-partner" name="role" value="شريك مدفوعات / جهة مشغلة">
+                <label for="role-partner">شريك مدفوعات أو جهة مشغلة</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="tg-name">الاسم الكامل <span aria-hidden="true">*</span></label>
+              <input type="text" id="tg-name" name="name" required autocomplete="name" enterkeyhint="next" data-error="tg-name-err">
+              <div id="tg-name-err" class="error-msg">
+                <span role="img" aria-label="خطأ">❌</span> يرجى إدخال اسمك الكامل.
+              </div>
             </div>
-            <div class="radio-row">
-              <input type="radio" id="role-partner" name="role" value="شريك مدفوعات / جهة مشغلة">
-              <label for="role-partner">شريك مدفوعات أو جهة مشغلة</label>
+
+            <div class="field">
+              <label for="tg-email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
+              <span id="tg-email-hint" class="hint">مثال: name@example.com</span>
+              <input type="email" id="tg-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="tg-email-hint" data-error="tg-email-err">
+              <div id="tg-email-err" class="error-msg">
+                <span role="img" aria-label="خطأ">❌</span> يرجى إدخال بريد إلكتروني صحيح بصيغة name@example.com.
+              </div>
             </div>
-          </fieldset>
 
-          <div class="field">
-            <label for="tg-name">الاسم الكامل <span aria-hidden="true">*</span></label>
-            <input type="text" id="tg-name" name="name" required autocomplete="name" enterkeyhint="next" data-error="tg-name-err">
-            <div id="tg-name-err" class="error-msg">
-              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال اسمك الكامل.
+            <div class="field">
+              <label for="tg-note">أكثر خط مواصلات تستخدمه أو ملاحظتك (اختياري)</label>
+              <textarea id="tg-note" name="note" maxlength="400"></textarea>
             </div>
-          </div>
 
-          <div class="field">
-            <label for="tg-email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
-            <span id="tg-email-hint" class="hint">مثال: name@example.com</span>
-            <input type="email" id="tg-email" name="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="tg-email-hint" data-error="tg-email-err">
-            <div id="tg-email-err" class="error-msg">
-              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال بريد إلكتروني صحيح بصيغة name@example.com.
-            </div>
-          </div>
+            <button type="submit" class="btn btn-navy">تسجيل الاهتمام الآن</button>
 
-          <div class="field">
-            <label for="tg-note">أكثر خط مواصلات تستخدمه أو ملاحظتك (اختياري)</label>
-            <textarea id="tg-note" name="note" maxlength="400"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary">تسجيل الاهتمام الآن</button>
-
-          <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
-        </form>
+            <div class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p><strong>TapGo | تاب جو</strong> — المس.. وعدّي | <span lang="en">Tap. Ride. Go.</span> — القاهرة، مصر · 2026</p>
+    <div class="container footer-bar">
+      <p style="margin:0;"><strong>TapGo | تاب جو</strong> — المس.. وعدّي — القاهرة، مصر · 2026</p>
       <div class="footer-links">
-        <a href="https://www.linkedin.com/company/tapgo-egypt/" target="_blank" rel="noopener noreferrer">صفحة LinkedIn</a>
+        <a href="https://www.linkedin.com/company/tapgo-egypt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
       </div>
     </div>
