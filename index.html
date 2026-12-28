@@ -526,6 +526,67 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
     footer a { color: var(--cyan); font-weight: 600; }
 
+    /* Interactive Fare & Dynamic Pass Simulator (v3) */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .sim-panel {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: 0 14px 32px rgba(11, 28, 90, 0.06);
+    }
+
+    .sim-select {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.65rem;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: var(--ink-dark);
+      inline-size: 100%;
+    }
+
+    .sim-check { display: flex; align-items: center; gap: 0.65rem; min-block-size: 44px; font-weight: 700; cursor: pointer; }
+    .sim-check input { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--royal); }
+
+    .pass-card {
+      background: #0b1c5a;
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      border: 2px solid rgba(34, 211, 238, 0.5);
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .pass-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .pass-badge { background: var(--yellow); color: var(--yellow-ink); font-weight: 800; font-size: 0.82rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
+    .pass-meta { display: grid; gap: 0.35rem; font-size: 0.96rem; }
+    .pass-meta strong { color: var(--cyan); }
+    .pass-price { font-size: 1.35rem; font-weight: 800; color: var(--yellow); margin: 0; }
+
+    .qr-wrap { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; background: #07133f; padding: 0.9rem; border-radius: 0.8rem; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .qr-grid { display: grid; grid-template-columns: repeat(5, 14px); gap: 4px; background: #ffffff; padding: 8px; border-radius: 0.5rem; }
+    .qr-cell { inline-size: 14px; block-size: 14px; background: #e2e8f0; border-radius: 2px; }
+    .qr-cell.is-on { background: #07133f; }
+
+    .timer-track { inline-size: 100%; block-size: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-block-start: 0.4rem; }
+    .timer-fill { block-size: 100%; background: var(--cyan); transition: inline-size 0.3s linear; }
+
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; }
+    .roadmap-step { background: var(--light-card); border: 1px solid var(--light-border); border-inline-start: 4px solid var(--royal); border-radius: var(--radius-md); padding: 1.35rem; }
+    .roadmap-step.now { border-inline-start-color: var(--yellow-hover); }
+    .roadmap-tag { font-size: 0.8rem; font-weight: 800; color: var(--royal); display: block; margin-block-end: 0.35rem; }
+    .roadmap-step p { margin: 0; color: var(--muted-dark); font-size: 0.94rem; }
+
     @media (pointer: coarse) {
       input[type="text"], input[type="email"], textarea, .btn, summary, .tablist button { min-block-size: 52px; }
     }
@@ -742,6 +803,95 @@
       </div>
     </section>
 
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">محاكي تفاعلي · Dynamic Pass</span>
+          <h2>جرّب التذكرة الذكية والخصم بنفسك</h2>
+          <p class="section-intro">مثال توضيحي لكيفية حساب خصم الـ 50% وتوليد رمز <span lang="en">QR</span> ديناميكي يتجدد تلقائياً لحماية التذكرة من السكرين شوت.</p>
+        </div>
+
+        <div class="sim-grid">
+          <form id="fare-sim" class="sim-panel">
+            <div class="field">
+              <label for="sim-mode">وسيلة النقل</label>
+              <select id="sim-mode" class="sim-select">
+                <option value="metro">مترو الأنفاق فقط</option>
+                <option value="metro-mono">مترو + مونوريل</option>
+                <option value="metro-brt">مترو + أتوبيس ترددي (BRT)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-band">عدد المحطات التقريبي</label>
+              <select id="sim-band" class="sim-select">
+                <option value="s1">من 1 إلى 9 محطات</option>
+                <option value="s2">من 10 إلى 16 محطة</option>
+                <option value="s3">17 محطة فأكثر</option>
+              </select>
+            </div>
+            <label class="sim-check" for="sim-discount">
+              <input type="checkbox" id="sim-discount">
+              <span>تفعيل خصم الطلبة / كبار السن (50%)</span>
+            </label>
+            <p class="hint" style="margin:0.75rem 0 0;">* الأرقام المعروضة هي أمثلة تقديرية للعرض فقط وليست تسعيرة رسمية.</p>
+          </form>
+
+          <div class="pass-card" aria-live="polite">
+            <div class="pass-top">
+              <strong lang="en">TapGo · Demo Pass</strong>
+              <span class="pass-badge">معاينة تفاعلية</span>
+            </div>
+            <div class="pass-meta">
+              <div>المسار: <strong id="pass-route">مترو الأنفاق</strong></div>
+              <div>الفئة: <strong id="pass-tier">تذكرة عادية</strong></div>
+            </div>
+            <p class="pass-price" id="pass-price">8 ج.م (مثال تقديري)</p>
+            <div class="qr-wrap">
+              <div class="qr-grid" aria-hidden="true">
+                <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+                <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+                <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+                <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+                <span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span><span class="qr-cell"></span>
+              </div>
+              <div style="flex:1; min-inline-size:160px;">
+                <div style="font-size:0.86rem; color:#cbd5e1;">رمز التذكرة المتجدد: <strong lang="en" id="pass-code" style="color:#ffffff;">TG-1042-00</strong></div>
+                <div style="font-size:0.84rem; color:#22d3ee;">صالح لمدة: <strong lang="en" id="pass-timer">00:30</strong></div>
+                <div class="timer-track"><div class="timer-fill" id="pass-bar" style="inline-size:100%;"></div></div>
+                <button type="button" id="pass-refresh" class="btn btn-ghost-light" style="margin-block-start:0.75rem; min-block-size:40px; padding:0.4rem 0.9rem; font-size:0.85rem;">توليد رمز جديد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section" style="background:#ffffff; border-block:1px solid var(--light-border);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">خارطة الطريق</span>
+          <h2>مراحل إطلاق TapGo بوضوح وشفافية</h2>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-step now">
+            <span class="roadmap-tag">المرحلة 1 · الحالية</span>
+            <h3>النموذج الأولي وقائمة الانتظار</h3>
+            <p>استكمال تصميم تجربة الراكب والمشغل وجمع آراء المستخدمين والمهتمين بالشراكة.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="roadmap-tag">المرحلة 2 · القادمة</span>
+            <h3>شراكات المدفوعات وتجربة محدودة</h3>
+            <p>التعاون مع حاضنات أعمال وشركاء دفع لإطلاق <span lang="en">Pilot</span> محدود وقياس الاستخدام الفعلي.</p>
+          </article>
+          <article class="roadmap-step">
+            <span class="roadmap-tag">المرحلة 3 · التوسع</span>
+            <h3>الإطلاق العام وبوابة المشغلين</h3>
+            <p>تفعيل المحفظة الموحّدة وبوابة التحليل والتسوية المالية التلقائية بين الخطوط.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head">
@@ -844,5 +994,6 @@
   </footer>
 
   <script src="./shared-form.js?v=2" defer></script>
+  <script src="./demo.js?v=3" defer></script>
 </body>
 </html>
