@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="عرض المشروع الرسمي (Pitch Deck) لمنصة TapGo | تاب جو — منصة النقل الذكي والتذاكر الرقمية الموحّدة في مصر.">
+  <meta property="og:title" content="TapGo | تاب جو — عرض المشروع (Pitch Deck)">
+  <meta property="og:description" content="المس.. وعدّي — منصة النقل الذكي والتذاكر الرقمية الموحّدة في مصر (Dynamic QR / NFC + Enterprise Portal).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://m7moud2.github.io/tapgo-egypt/pitch.html">
+  <meta property="og:image" content="https://m7moud2.github.io/tapgo-egypt/assets/tapgo-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TapGo | تاب جو — عرض المشروع (Pitch Deck)">
+  <meta name="twitter:description" content="المس.. وعدّي — منصة النقل الذكي والتذاكر الرقمية الموحّدة في مصر.">
+  <meta name="twitter:image" content="https://m7moud2.github.io/tapgo-egypt/assets/tapgo-banner.jpg">
   <title>TapGo | تاب جو — عرض المشروع (Pitch Deck)</title>
   <link rel="icon" type="image/jpeg" href="./assets/tapgo-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +21,7 @@
   <style>
     :root {
       --bg: #06133b;
+      --royal: #153498;
       --surface: #0e246c;
       --tile-bg: #07133f;
       --yellow: #facc15;
@@ -132,15 +142,22 @@
 
     .nav-controls { display: flex; gap: 0.5rem; align-items: center; }
     .kbd-hint { font-size: 0.82rem; color: var(--muted); }
-    .progress-wrap { inline-size: min(100%, 14rem); block-size: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-    .progress-bar { block-size: 100%; background: var(--yellow); transition: inline-size 0.2s ease; }
+    .progress-wrap { position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 60; block-size: 5px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .progress-bar { block-size: 100%; background: linear-gradient(90deg, var(--cyan), var(--yellow)); transition: inline-size 0.25s ease; }
+    .fab-print {
+      position: fixed;
+      inset-block-end: 4.75rem;
+      inset-inline-start: 1rem;
+      z-index: 50;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
 
     @page { size: A4 landscape; margin: 0; }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       html, body { background: #06133b !important; margin: 0 !important; padding: 0 !important; }
-      header, footer, .screen-only { display: none !important; }
+      header, footer, .screen-only, .no-print, .progress-wrap { display: none !important; }
       .print-only { display: flex !important; }
       main { display: block; padding: 0; }
       .slide {
@@ -165,6 +182,7 @@
   </style>
 </head>
 <body>
+  <div class="progress-wrap no-print" aria-hidden="true"><div class="progress-bar" id="deck-progress" style="inline-size:10%;"></div></div>
   <header>
     <a class="brand" href="./index.html">
       <img src="./assets/tapgo-logo.jpg" alt="شعار TapGo">
@@ -395,9 +413,10 @@
     </div>
     <span class="kbd-hint">استخدم الأسهم (→ / ←) للتنقل أو زر PDF للحفظ بعرض أفقي</span>
     <span id="slide-counter" aria-live="polite" style="font-weight:700; color:var(--cyan);">1 / 10</span>
-    <div class="progress-wrap"><div class="progress-bar" id="deck-progress" style="inline-size:10%;"></div></div>
   </footer>
 
-  <script src="./deck.js?v=2" defer></script>
+  <button type="button" class="btn btn-primary fab-print no-print" id="fab-print-btn">حفظ / طباعة كـ PDF</button>
+
+  <script src="./deck.js?v=3" defer></script>
 </body>
 </html>

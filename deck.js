@@ -9,6 +9,7 @@
   const counter = document.getElementById('slide-counter');
   const progress = document.getElementById('deck-progress');
   const printBtn = document.getElementById('print-deck');
+  const fabPrintBtn = document.getElementById('fab-print-btn');
   let index = 0;
 
   const render = () => {
@@ -22,6 +23,7 @@
   prevBtn?.addEventListener('click', () => { if (index > 0) { index -= 1; render(); } });
   nextBtn?.addEventListener('click', () => { if (index < slides.length - 1) { index += 1; render(); } });
   printBtn?.addEventListener('click', () => window.print());
+  fabPrintBtn?.addEventListener('click', () => window.print());
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' && index < slides.length - 1) { index += 1; render(); }
