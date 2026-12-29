@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="عرض المشروع الرسمي (Pitch Deck) لمنصة TapGo | تاب جو — منصة النقل الذكي والتذاكر الرقمية الموحّدة في مصر.">
   <title>TapGo | تاب جو — عرض المشروع (Pitch Deck)</title>
   <link rel="icon" type="image/jpeg" href="./assets/tapgo-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,7 @@
     :root {
       --bg: #06133b;
       --surface: #0e246c;
+      --tile-bg: #07133f;
       --yellow: #facc15;
       --yellow-ink: #08143e;
       --cyan: #22d3ee;
@@ -19,7 +21,10 @@
       --muted: #cbd5e1;
       --border: rgba(34, 211, 238, 0.35);
     }
+
     *, *::before, *::after { box-sizing: border-box; }
+    [lang="en"] { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+
     body {
       margin: 0;
       font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -29,8 +34,9 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
     }
+
     header {
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.25rem;
       border-block-end: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-wrap: wrap;
@@ -38,9 +44,12 @@
       align-items: center;
       gap: 0.75rem;
     }
+
     .brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); text-decoration: none; font-weight: 800; }
     .brand img { inline-size: 2.25rem; block-size: 2.25rem; border-radius: 0.5rem; aspect-ratio: 1 / 1; object-fit: cover; }
+
     .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
     .btn {
       font: inherit;
       font-weight: 700;
@@ -49,7 +58,7 @@
       padding: 0.45rem 1rem;
       border-radius: 0.6rem;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--tile-bg);
       color: var(--ink);
       text-decoration: none;
       cursor: pointer;
@@ -57,39 +66,62 @@
       align-items: center;
       justify-content: center;
     }
+
     .btn-primary { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     :where(a, button):focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-    main { display: grid; place-items: center; padding: clamp(1.25rem, 2.5vw, 2.5rem); }
+    main { display: grid; place-items: center; padding: clamp(0.85rem, 2vw, 2.25rem); }
+
     .slide {
-      inline-size: min(100%, 64rem);
+      inline-size: min(100%, 66rem);
       min-block-size: min(72dvh, 36rem);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 1.35rem;
-      padding: clamp(1.75rem, 1.25rem + 3vw, 3.25rem);
+      padding: clamp(1.35rem, 1rem + 2.6vw, 3rem);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.15rem;
+      gap: 1rem;
       box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
     }
+
     .slide[hidden] { display: none; }
-    .kicker { color: var(--cyan); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; }
+    .kicker { color: var(--cyan); font-weight: 800; font-size: 0.88rem; }
     h1, h2 { margin: 0; line-height: 1.22; text-wrap: balance; }
-    h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.35rem); }
-    h2 { font-size: clamp(1.55rem, 1.1rem + 2vw, 2.45rem); color: var(--yellow); }
-    p, li { margin: 0; color: var(--muted); font-size: clamp(1rem, 0.95rem + 0.35vw, 1.18rem); line-height: 1.7; text-wrap: pretty; max-inline-size: 62ch; }
-    ul { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: 0.65rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-block-start: 0.5rem; }
-    .tile { background: #07133f; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.95rem; padding: 1.25rem; }
-    .tile h3 { margin: 0 0 0.4rem; color: var(--cyan); font-size: 1.1rem; }
-    .tile p { font-size: 0.96rem; }
-    .cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2rem; align-items: center; }
-    .cover-grid img { inline-size: 100%; max-inline-size: 20rem; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 1rem; border: 1px solid var(--border); justify-self: center; }
+    h1 { font-size: clamp(1.9rem, 1.25rem + 3vw, 3.35rem); }
+    h2 { font-size: clamp(1.45rem, 1.05rem + 1.9vw, 2.35rem); color: var(--yellow); }
+    h3 { margin: 0 0 0.4rem; color: var(--cyan); font-size: 1.08rem; }
+    p, li { margin: 0; color: var(--muted); font-size: clamp(0.96rem, 0.92rem + 0.3vw, 1.12rem); line-height: 1.65; text-wrap: pretty; max-inline-size: 64ch; }
+    ul { margin: 0; padding-inline-start: 1.3rem; display: grid; gap: 0.55rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 0.95rem; margin-block-start: 0.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0.95rem; margin-block-start: 0.25rem; }
+
+    .tile {
+      background: var(--tile-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 0.95rem;
+      padding: 1.15rem;
+    }
+
+    .tile p, .tile li { font-size: 0.94rem; line-height: 1.6; }
+    .tile.accent { border-color: var(--yellow); }
+    .tile-tag { display: inline-block; font-size: 0.78rem; font-weight: 800; color: var(--yellow-ink); background: var(--yellow); padding: 0.15rem 0.6rem; border-radius: 999px; margin-block-end: 0.5rem; }
+
+    .cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1.75rem; align-items: center; }
+    .cover-grid img { inline-size: 100%; max-inline-size: 19rem; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 1rem; border: 1px solid var(--border); justify-self: center; }
+
+    .contact-list { list-style: none; padding: 0; margin: 0.25rem 0 0; display: grid; gap: 0.45rem; }
+    .contact-list a { color: var(--cyan); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    .print-only { display: none; }
+    .slide-foot { display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(203, 213, 225, 0.75); border-block-start: 1px solid rgba(255, 255, 255, 0.1); padding-block-start: 0.6rem; margin-block-start: auto; }
 
     footer {
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.25rem;
       border-block-start: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-wrap: wrap;
@@ -97,14 +129,38 @@
       align-items: center;
       gap: 0.75rem;
     }
-    .progress-wrap { inline-size: min(100%, 16rem); block-size: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+
+    .nav-controls { display: flex; gap: 0.5rem; align-items: center; }
+    .kbd-hint { font-size: 0.82rem; color: var(--muted); }
+    .progress-wrap { inline-size: min(100%, 14rem); block-size: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
     .progress-bar { block-size: 100%; background: var(--yellow); transition: inline-size 0.2s ease; }
 
+    @page { size: A4 landscape; margin: 0; }
+
     @media print {
-      header, footer { display: none; }
-      body { background: #06133b; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #06133b !important; margin: 0 !important; padding: 0 !important; }
+      header, footer, .screen-only { display: none !important; }
+      .print-only { display: flex !important; }
       main { display: block; padding: 0; }
-      .slide { display: flex !important; min-block-size: 185mm; break-after: page; box-shadow: none; border-radius: 0; border: 0; margin: 0; inline-size: 100%; }
+      .slide {
+        display: flex !important;
+        inline-size: 297mm;
+        block-size: 210mm;
+        min-block-size: 210mm;
+        padding: 18mm 20mm;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+        background: #0e246c !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .tile { break-inside: avoid; page-break-inside: avoid; background: #07133f !important; }
+      .cover-grid img { max-inline-size: 18rem; }
     }
   </style>
 </head>
@@ -112,7 +168,7 @@
   <header>
     <a class="brand" href="./index.html">
       <img src="./assets/tapgo-logo.jpg" alt="شعار TapGo">
-      <span>TapGo | عرض المشروع</span>
+      <span>TapGo | تاب جو — عرض المشروع</span>
     </a>
     <div class="toolbar">
       <a class="btn" href="./index.html">العودة للموقع</a>
@@ -121,29 +177,34 @@
   </header>
 
   <main>
+    <!-- Slide 1: Cover -->
     <section class="slide" data-slide>
       <div class="cover-grid">
         <div style="display:grid; gap:1rem;">
-          <span class="kicker">Smart Mobility &amp; Transit FinTech · Egypt · 2026</span>
+          <span class="kicker" lang="en">Smart Mobility &amp; Transit FinTech · Egypt · 2026</span>
           <h1>TapGo | <span style="color:var(--yellow);">تاب جو</span></h1>
           <p><strong>المس.. وعدّي</strong> — منصة النقل الذكي والتذاكر الرقمية الموحّدة في مصر للمترو والمونوريل والأتوبيس الترددي (<span lang="en">BRT</span>).</p>
-          <p style="font-size:0.96rem; color:var(--cyan);">المرحلة الحالية: نموذج أولي (MVP) وقائمة انتظار وشراكات مبكرة</p>
+          <p style="font-size:0.95rem; color:var(--cyan);">المرحلة الحالية: نموذج أولي (<span lang="en">MVP</span>) وبناء الشراكات المبكرة</p>
         </div>
-        <img src="./assets/tapgo-post-visual.jpg" alt="هاتف ذكي يمرر تذكرة QR ديناميكية عند بوابة مترو">
+        <img src="./assets/tapgo-post-visual.jpg" alt="هاتف ذكي يعرض تذكرة QR ديناميكية عند بوابة مترو">
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — Pitch Deck</span><span>1 / 10</span></div>
     </section>
 
+    <!-- Slide 2: Problem -->
     <section class="slide" data-slide hidden>
       <span class="kicker">01 · المشكلة</span>
       <h2>لماذا تفقد المواصلات اليومية وقت الراكب وكفاءة التشغيل؟</h2>
       <ul>
-        <li>طوابير يومية على شباك التذاكر في أوقات الذروة والاعتماد على الفكّة والورق.</li>
+        <li>طوابير يومية على شباك التذاكر في أوقات الذروة والاعتماد على الفكّة والتذاكر الورقية.</li>
         <li>صعوبة معرفة أسرع مسار ونقاط التحويل والتكلفة الفعلية بين أكثر من وسيلة نقل.</li>
-        <li>إجراءات ورقية بطيئة لإدارة اشتراكات الطلبة وكبار السن (خصم 50%).</li>
+        <li>إجراءات ورقية بطيئة لإدارة اشتراكات وتذاكر الطلبة وكبار السن (خصم 50%).</li>
         <li>غياب منصة رقمية موحّدة للتسوية المالية الفورية بين الجهات المشغلة المختلفة.</li>
       </ul>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — المشكلة</span><span>2 / 10</span></div>
     </section>
 
+    <!-- Slide 3: Solution -->
     <section class="slide" data-slide hidden>
       <span class="kicker">02 · الحل</span>
       <h2>تجربة واحدة: خطّط، ادفع، والمس.. وعدّي</h2>
@@ -161,16 +222,69 @@
           <p>شحن عبر إنستاباي، فودافون كاش، فوري، والبطاقات البنكية مع دعم رقمي لاشتراكات الطلبة وكبار السن.</p>
         </div>
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — الحل</span><span>3 / 10</span></div>
     </section>
 
+    <!-- Slide 4: Competitive Advantage -->
     <section class="slide" data-slide hidden>
-      <span class="kicker">03 · المنصة التشغيلية (B2B)</span>
+      <span class="kicker">03 · الميزة التنافسية (لماذا الآن؟)</span>
+      <h2>الفرق بين تطبيق مواصلات عادي ومنظومة TapGo</h2>
+      <div class="grid-2">
+        <div class="tile">
+          <h3>الحلول المتفرقة الحالية</h3>
+          <ul>
+            <li>تخطيط المسار منفصل عن شراء التذكرة والدفع.</li>
+            <li>اعتماد مرتفع على الورق أو الكروت المغناطيسية/التذاكر المطبوعة.</li>
+            <li>انفصال بيانات كل جهة مشغلة عن الأخرى.</li>
+          </ul>
+        </div>
+        <div class="tile accent">
+          <span class="tile-tag">تكامل كامل</span>
+          <h3>منظومة TapGo | تاب جو</h3>
+          <ul>
+            <li>دمج التخطيط + الدفع المحلي + العبور الآمن في شاشة واحدة.</li>
+            <li>حماية الإيرادات برمز <span lang="en">QR</span> ديناميكي زمني ضد السكرين شوت.</li>
+            <li>طبقة <span lang="en">Enterprise Clearing</span> تربط الإيرادات بين المشغّلين تلقائياً.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — الميزة التنافسية</span><span>4 / 10</span></div>
+    </section>
+
+    <!-- Slide 5: Market Scope (Qualitative Framework — Zero fabricated figures) -->
+    <section class="slide" data-slide hidden>
+      <span class="kicker">04 · حجم السوق المستهدف (TAM / SAM / SOM)</span>
+      <h2>إطار التوسع التدريجي داخل السوق المصري</h2>
+      <p style="font-size:0.95rem;">يُبنى التوسع على شرائح سوق واضحة بدون أرقام افتراضية (تُستكمل المؤشرات الرسمية ضمن دراسة الجدوى والـ Pilot):</p>
+      <div class="grid-3">
+        <div class="tile">
+          <span class="tile-tag" lang="en">TAM</span>
+          <h3>السوق الكلي</h3>
+          <p>إجمالي منظومة النقل الجماعي العام والمدفوعات الرقمية للتنقل في جمهورية مصر العربية.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-tag" lang="en">SAM</span>
+          <h3>السوق المتاح للخدمة</h3>
+          <p>الركاب اليوميون لشبكة المترو والمونوريل والأتوبيس الترددي (<span lang="en">BRT</span>) والطلبة وكبار السن في القاهرة الكبرى.</p>
+        </div>
+        <div class="tile accent">
+          <span class="tile-tag" lang="en">SOM</span>
+          <h3>نقطة الانطلاق الأولى</h3>
+          <p>إطلاق تجربة محدودة (<span lang="en">Pilot</span>) على مسار مختار أو مجتمع جامعي لقياس التبني والأداء الفعلي.</p>
+        </div>
+      </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — حجم السوق المستهدف</span><span>5 / 10</span></div>
+    </section>
+
+    <!-- Slide 6: Enterprise Portal -->
+    <section class="slide" data-slide hidden>
+      <span class="kicker">05 · المنصة التشغيلية (B2B)</span>
       <h2>TapGo Enterprise Portal للجهات المشغلة</h2>
       <p>التطبيق للراكب هو نصف الصورة فقط؛ القيمة الاستراتيجية الأكبر للجهات المشغلة تكمن خلف الكواليس:</p>
       <div class="grid-3">
         <div class="tile">
           <h3>تحليل الكثافة لحظياً</h3>
-          <p>متابعة الضغط على المحطات والخطوط لدعم قرارات التشغيل وتقليل التكدس.</p>
+          <p>متابعة الضغط على المحطات والخطوط لدعم قرارات التشغيل وتقليل التكدس في أوقات الذروة.</p>
         </div>
         <div class="tile">
           <h3>التنبؤ بالذروة بالـ AI</h3>
@@ -181,71 +295,109 @@
           <p>تقسيم وتسوية إيرادات التذكرة الموحّدة (<span lang="en">Automated Clearing</span>) بشفافية بين كل مشغّل.</p>
         </div>
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — Enterprise Portal</span><span>6 / 10</span></div>
     </section>
 
+    <!-- Slide 7: Business Model -->
     <section class="slide" data-slide hidden>
-      <span class="kicker">04 · نموذج العمل والإيرادات</span>
+      <span class="kicker">06 · نموذج العمل والإيرادات</span>
       <h2>ثلاث مسارات متكاملة لنموذج عمل قابل للتوسع</h2>
       <div class="grid-3">
         <div class="tile">
-          <h3>B2C / FinTech Fee</h3>
-          <p>رسوم خدمة رمزية على معاملات المحفظة والشحن الإلكتروني وإدارة الاشتراكات.</p>
+          <h3 lang="en">B2C / FinTech Fee</h3>
+          <p>رسوم خدمة رمزية على معاملات المحفظة والشحن الإلكتروني وإدارة الاشتراكات الرقمية.</p>
         </div>
         <div class="tile">
-          <h3>B2B / Enterprise SaaS</h3>
+          <h3 lang="en">B2B / Enterprise SaaS</h3>
           <p>اشتراكات للجهات المشغلة على لوحات التحليل والتنبؤ والتسوية المالية التلقائية.</p>
         </div>
         <div class="tile">
           <h3>شراكات المدفوعات</h3>
-          <p>تكاملات استراتيجية مع مزودي الدفع الرقمي والمحافظ في السوق المصري.</p>
+          <p>تكاملات استراتيجية مع مزودي الدفع الرقمي والمحافظ والبنوك في السوق المصري.</p>
         </div>
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — نموذج العمل</span><span>7 / 10</span></div>
     </section>
 
+    <!-- Slide 8: Roadmap -->
     <section class="slide" data-slide hidden>
-      <span class="kicker">05 · خارطة الطريق</span>
+      <span class="kicker">07 · خارطة الطريق</span>
       <h2>تنفيذ تدريجي واقعي لتقليل المخاطر</h2>
       <div class="grid-3">
-        <div class="tile">
-          <h3>المرحلة 1 · الحالية</h3>
-          <p>تطوير النموذج الأولي (<span lang="en">MVP</span>)، المحاكي التفاعلي، وقائمة الانتظار والشركاء.</p>
+        <div class="tile accent">
+          <span class="tile-tag">المرحلة 1 · الحالية</span>
+          <h3>MVP وقائمة الانتظار</h3>
+          <p>استكمال النموذج الأولي، المحاكي التفاعلي، الهوية، وجمع أوائل المستخدمين والشركاء.</p>
         </div>
         <div class="tile">
-          <h3>المرحلة 2 · القادمة</h3>
-          <p>الالتحاق بحاضنة أعمال، شراكات مدفوعات، وتجربة ميدانية محدودة (<span lang="en">Pilot</span>).</p>
+          <span class="tile-tag">المرحلة 2 · القادمة</span>
+          <h3>احتضان وPilot محدود</h3>
+          <p>الالتحاق بحاضنة أعمال، شراكات دفع، وتجربة ميدانية محدودة لقياس الاستخدام.</p>
         </div>
         <div class="tile">
-          <h3>المرحلة 3 · التوسع</h3>
-          <p>الإطلاق العام والتكامل الكامل لبوابة التحليل والتسوية بين خطوط النقل.</p>
+          <span class="tile-tag">المرحلة 3 · التوسع</span>
+          <h3>الإطلاق العام والتكامل</h3>
+          <p>إطلاق المحفظة الموحّدة وبوابة التحليل والتسوية المالية بين خطوط النقل.</p>
         </div>
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — خارطة الطريق</span><span>8 / 10</span></div>
     </section>
 
+    <!-- Slide 9: Founder -->
     <section class="slide" data-slide hidden>
-      <span class="kicker">06 · الشراكات المطلوبة والتواصل</span>
+      <span class="kicker">08 · المؤسس والتنفيذ التقني</span>
+      <h2>بناء عملي يجمع بين تجربة المستخدم والبنية التحتية</h2>
+      <div class="grid-2">
+        <div class="tile accent">
+          <h3>Mahmoud Mohamed Abdelkawy</h3>
+          <p><strong>المؤسس ومطوّر المنتج — القاهرة، مصر</strong></p>
+          <p style="margin-block-start:0.5rem;">متخصص دعم تقني وDevOps (Linux, Docker, Kubernetes, CI/CD) مع خبرة سابقة في تطوير تطبيقات الموبايل عبر Flutter، وبناء منتجات رقمية عملية للسوق المصري.</p>
+        </div>
+        <div class="tile">
+          <h3>نطاق الجاهزية الحالية</h3>
+          <ul>
+            <li>تصميم الرؤية وتجربة المستخدم والمحاكي التفاعلي (<span lang="en">Dynamic QR + 50%</span>).</li>
+            <li>الموقع الرسمي وصفحة LinkedIn الرسمية لجمع أوائل المهتمين والشركاء.</li>
+            <li>الانفتاح على انضمام شركاء تقنيين وتجاريين لتسريع مرحلة الـ <span lang="en">Pilot</span>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — المؤسس والتنفيذ</span><span>9 / 10</span></div>
+    </section>
+
+    <!-- Slide 10: The Ask & Contact -->
+    <section class="slide" data-slide hidden>
+      <span class="kicker">09 · الشراكات المطلوبة والتواصل (The Ask)</span>
       <h2>نبني مستقبل النقل الذكي في مصر معاً</h2>
       <ul>
-        <li><strong>حاضنات الأعمال والمستثمرون:</strong> إرشاد تشغيلي وتنظيمي ودعم جولة التحقق المبكرة.</li>
-        <li><strong>شركاء المدفوعات:</strong> تكامل سلس مع إنستاباي، المحافظ الإلكترونية، وبوابات الدفع.</li>
-        <li><strong>فرص <span lang="en">Pilot</span>:</strong> إطلاق تجربة محدودة داخل حرم جامعي أو مسار نقل ذكي.</li>
+        <li><strong>حاضنات الأعمال والمستثمرون:</strong> احتضان وإرشاد تنظيمي وتقني لدعم مرحلة التحقق المبكرة.</li>
+        <li><strong>شركاء المدفوعات (<span lang="en">FinTech</span>):</strong> تكامل سلس مع إنستاباي، المحافظ الإلكترونية، وبوابات الدفع.</li>
+        <li><strong>فرص <span lang="en">Pilot</span>:</strong> تجربة محدودة داخل حرم جامعي أو مسار نقل ذكي في القاهرة الكبرى.</li>
       </ul>
-      <div class="toolbar" style="margin-block-start:0.5rem;">
-        <a class="btn btn-primary" href="./index.html#waitlist">سجّل طلب شراكة</a>
-        <a class="btn" href="https://www.linkedin.com/company/tapgo-egypt/" target="_blank" rel="noopener noreferrer">صفحة LinkedIn</a>
-        <a class="btn" href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a>
+      <ul class="contact-list">
+        <li>الموقع الرسمي: <a href="https://m7moud2.github.io/tapgo-egypt/">https://m7moud2.github.io/tapgo-egypt/</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/company/tapgo-egypt/" target="_blank" rel="noopener noreferrer">linkedin.com/company/tapgo-egypt</a></li>
+        <li>البريد الإلكتروني: <a href="mailto:m7moud3bdelkawy@gmail.com">m7moud3bdelkawy@gmail.com</a></li>
+        <li>واتساب / هاتف: <a href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer" dir="ltr">+20 106 981 3210</a></li>
+      </ul>
+      <div class="toolbar screen-only" style="margin-block-start:0.25rem;">
+        <a class="btn btn-primary" href="./index.html#waitlist">سجّل طلب شراكة الآن</a>
+        <a class="btn" href="https://wa.me/201069813210" target="_blank" rel="noopener noreferrer">مراسلة عبر WhatsApp</a>
       </div>
+      <div class="slide-foot print-only"><span>TapGo | تاب جو — التواصل</span><span>10 / 10</span></div>
     </section>
   </main>
 
   <footer>
-    <div style="display:flex; gap:0.5rem; align-items:center;">
+    <div class="nav-controls">
       <button type="button" class="btn" id="prev-slide">السابق</button>
       <button type="button" class="btn btn-primary" id="next-slide">التالي</button>
     </div>
-    <span id="slide-counter" aria-live="polite" style="font-weight:700; color:var(--cyan);">1 / 7</span>
-    <div class="progress-wrap"><div class="progress-bar" id="deck-progress" style="inline-size:14%;"></div></div>
+    <span class="kbd-hint">استخدم الأسهم (→ / ←) للتنقل أو زر PDF للحفظ بعرض أفقي</span>
+    <span id="slide-counter" aria-live="polite" style="font-weight:700; color:var(--cyan);">1 / 10</span>
+    <div class="progress-wrap"><div class="progress-bar" id="deck-progress" style="inline-size:10%;"></div></div>
   </footer>
 
-  <script src="./deck.js?v=1" defer></script>
+  <script src="./deck.js?v=2" defer></script>
 </body>
 </html>
